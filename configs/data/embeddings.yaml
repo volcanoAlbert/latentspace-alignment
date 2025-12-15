@@ -1,0 +1,9 @@
+_target_: src.data.embeddings_datamodule.EmbeddingsDataModule
+path_a: "fasttext-wiki-news-subwords-300"
+path_b: "word2vec-google-news-300"
+num_anchors: 300
+num_probes: 20000
+batch_size: 64
+num_workers: 0
+pin_memory: False
+mock_data: True

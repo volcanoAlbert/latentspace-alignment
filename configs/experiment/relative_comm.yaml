@@ -1,0 +1,39 @@
+# @package _global_
+
+# to execute this experiment run:
+# python src/train.py experiment=relative_comm
+
+defaults:
+  - override /data: embeddings
+  - override /model: relative
+  - override /callbacks: default
+  - override /trainer: default
+
+# all parameters below will be merged with parameters from default configurations set above
+# this allows you to overwrite only specified parameters
+
+tags: ["relative", "communication"]
+
+seed: 12345
+
+trainer:
+  min_epochs: 1
+  max_epochs: 5
+  accelerator: cpu
+
+model:
+  snr_db: 15.0
+
+data:
+  mock_data: True
+  batch_size: 256
+
+callbacks:
+  visualization:
+    _target_: src.callbacks.visualization_callback.VisualizationCallback
+  early_stopping:
+    monitor: "val/cosine_sim"
+    mode: "max"
+  model_checkpoint:
+    monitor: "val/cosine_sim"
+    mode: "max"

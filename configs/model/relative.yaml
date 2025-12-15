@@ -1,0 +1,5 @@
+_target_: src.models.relative_stitching_module.RelativeStitchingModule
+snr_db: 20.0
+normalize_output: True
+num_anchors: 300
+embedding_dim: 300
